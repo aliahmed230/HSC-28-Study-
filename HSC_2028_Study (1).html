@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#155eef">
+<title>HSC 2028 Study</title>
+<style>
+:root{--blue:#155eef;--blue2:#eaf1ff;--ink:#172b4d;--muted:#64748b;--line:#e4eaf3;--bg:#f5f8ff;--white:#fff;--green:#12805c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
+header{background:linear-gradient(135deg,#155eef,#397cf6);color:white;padding:24px 18px 28px;border-radius:0 0 25px 25px}
+.top{max-width:980px;margin:auto}.brand{font-size:13px;opacity:.9;letter-spacing:.4px}.hero{font-size:26px;font-weight:800;margin:8px 0 4px}.sub{font-size:14px;opacity:.92}
+main{max-width:980px;margin:18px auto;padding:0 14px 40px}.search{width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:13px;font:inherit;background:white;outline:none}.section-title{font-size:18px;font-weight:800;margin:22px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:11px}.subject{background:white;border:1px solid var(--line);border-radius:16px;padding:15px;text-align:left;cursor:pointer;min-height:104px;box-shadow:0 3px 12px #163c7410;color:var(--ink);font:inherit}.subject .emoji{font-size:24px}.subject strong{display:block;margin-top:8px}.subject small{color:var(--muted)}
+.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:17px;margin-top:14px;box-shadow:0 3px 12px #163c740a}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.back,.tab,.primary,.secondary{border:0;border-radius:11px;padding:10px 14px;font:inherit;cursor:pointer}.back,.secondary{background:var(--blue2);color:var(--blue)}.primary{background:var(--blue);color:white}.tab{background:#f0f4fb;color:#52627a}.tab.active{background:var(--blue);color:white}
+.chapter{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid var(--line)}.chapter:last-child{border:0}.chapter button{white-space:nowrap}
+.muted{color:var(--muted);font-size:13px}.question{font-size:17px;font-weight:750;line-height:1.6;margin:12px 0}.option{display:block;width:100%;text-align:left;padding:12px;margin:8px 0;border:1px solid var(--line);background:#fff;border-radius:12px;font:inherit;cursor:pointer;color:var(--ink)}.option.selected{border-color:var(--blue);background:var(--blue2)}.option.correct{border-color:#22a06b;background:#e8f8f0}.option.wrong{border-color:#dc5555;background:#fff0f0}.feedback{padding:12px;border-radius:11px;background:#f0f5ff;margin-top:12px;line-height:1.6}
+.cq{padding:14px 0;border-bottom:1px solid var(--line);line-height:1.7}.cq:last-child{border:0}.answer{background:#f5f8ff;padding:12px;border-radius:12px;margin-top:8px}
+.empty{padding:18px;text-align:center;color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
+.hidden{display:none!important}
+@media(min-width:700px){header{padding:30px 25px 38px}.hero{font-size:32px}main{padding-left:22px;padding-right:22px}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="brand">📘 HSC 2028 • STUDY SMART</div><div class="hero">HSC 2028 Study</div><div class="sub">অধ্যায়ভিত্তিক MCQ, CQ, উত্তর ও ব্যাখ্যা — এক জায়গায়</div></div></header>
+<main>
+  <div id="home">
+    <input id="search" class="search" placeholder="বিষয় খুঁজুন..." aria-label="বিষয় খুঁজুন">
+    <div class="section-title">তোমার বিষয়সমূহ</div>
+    <div id="subjects" class="grid"></div>
+    <div class="panel"><strong>📌 কীভাবে পড়বে?</strong><p class="muted">একটি বিষয় বেছে নাও → অধ্যায় নির্বাচন করো → MCQ পরীক্ষা দাও অথবা CQ-এর উত্তর ও ব্যাখ্যা পড়ো।</p></div>
+  </div>
+  <div id="detail" class="hidden">
+    <div class="row"><button class="back" onclick="goHome()">← বিষয়সমূহ</button><span class="muted">HSC 2028</span></div>
+    <div class="section-title" id="subjectTitle"></div>
+    <div id="chapters" class="panel"></div>
+  </div>
+  <div id="lesson" class="hidden">
+    <div class="row"><button class="back" onclick="goDetail()">← অধ্যায়</button><span class="muted" id="lessonSubject"></span></div>
+    <div class="section-title" id="chapterTitle"></div>
+    <div class="row" style="justify-content:flex-start;margin:12px 0">
+      <button class="tab active" id="mcqTab" onclick="showTab('mcq')">MCQ পরীক্ষা</button>
+      <button class="tab" id="cqTab" onclick="showTab('cq')">CQ অনুশীলন</button>
+    </div>
+    <section id="mcqPanel" class="panel"></section>
+    <section id="cqPanel" class="panel hidden"></section>
+  </div>
+</main>
+<footer>HSC 2028 Study • নিজের প্রস্তুতি গুছিয়ে নাও</footer>
+<script>
+// প্রশ্ন যোগ/সম্পাদনা করতে নিচের STUDY_DATA অংশে বিষয়, অধ্যায় ও প্রশ্ন লিখবে।
+const STUDY_DATA = [
+ {id:"bangla",name:"বাংলা ১ম পত্র",icon:"📖",chapters:[{id:"sonar-tori",name:"সোনার তরী",status:"প্রশ্ন যোগ করা হবে"}]},
+ {id:"english",name:"English 1st & 2nd Paper",icon:"🔤",chapters:[{id:"english-basics",name:"Reading & Writing Practice",status:"প্রশ্ন যোগ করা হবে"}]},
+ {id:"ict",name:"তথ্য ও যোগাযোগ প্রযুক্তি",icon:"💻",chapters:[{id:"ict-1",name:"প্রথম অধ্যায়",status:"প্রশ্ন যোগ করা হবে"}]},
+ {id:"civics",name:"পৌরনীতি ও সুশাসন",icon:"⚖️",chapters:[
+  {id:"civics-1",name:"১ম অধ্যায়: পৌরনীতি ও সুশাসন পরিচিতি",mcq:[
+   {q:"পৌরনীতির ইংরেজি প্রতিশব্দ কোনটি?",o:["Economics","Civics","Politics","Sociology"],a:1,e:"Civics শব্দটি নাগরিক ও নাগরিকতা-সংক্রান্ত বিষয়কে বোঝায়।"},
+   {q:"পৌরনীতির মূল আলোচ্য বিষয় কোনটি?",o:["রাষ্ট্র ও নাগরিক","উদ্ভিদ ও প্রাণী","ব্যবসা ও বাজার","ভূমি ও জলবায়ু"],a:0,e:"পৌরনীতি রাষ্ট্র, নাগরিকতা, অধিকার, কর্তব্য ও রাজনৈতিক প্রতিষ্ঠান নিয়ে আলোচনা করে।"},
+   {q:"সুশাসনের অন্যতম বৈশিষ্ট্য কোনটি?",o:["জবাবদিহিতা","স্বেচ্ছাচারিতা","গোপনীয়তা","বৈষম্য"],a:0,e:"জবাবদিহিতা সুশাসনের গুরুত্বপূর্ণ বৈশিষ্ট্য।"}
+  ],cq:[
+   {q:"পৌরনীতি বলতে কী বোঝায়?",a:"পৌরনীতি হলো সমাজবিজ্ঞানের এমন একটি শাখা, যেখানে রাষ্ট্র, নাগরিকতা, নাগরিকের অধিকার ও কর্তব্য এবং রাষ্ট্রের সঙ্গে নাগরিকের সম্পর্ক আলোচনা করা হয়।"},
+   {q:"সুশাসনের দুটি বৈশিষ্ট্য ব্যাখ্যা করো।",a:"১. জবাবদিহিতা: দায়িত্বপ্রাপ্ত ব্যক্তি বা প্রতিষ্ঠানকে কাজের জন্য উত্তর দিতে হয়। ২. স্বচ্ছতা: সিদ্ধান্ত ও কার্যক্রম সম্পর্কে নাগরিকের জানার সুযোগ থাকে।"}
+  ]},
+  {id:"civics-2",name:"২য় অধ্যায়",status:"প্রশ্ন যোগ করা হবে"}
+ ]},
+ {id:"social-work",name:"সমাজকর্ম",icon:"🤝",chapters:[{id:"sw-1",name:"১ম অধ্যায়: সমাজকর্ম পরিচিতি",status:"প্রশ্ন যোগ করা হবে"}]},
+ {id:"history",name:"ইতিহাস",icon:"🏛️",chapters:[{id:"history-1",name:"১ম অধ্যায়",status:"প্রশ্ন যোগ করা হবে"}]},
+ {id:"geography",name:"ভূগোল",icon:"🌍",chapters:[{id:"geo-1",name:"১ম অধ্যায়",status:"প্রশ্ন যোগ করা হবে"}]},
+ {id:"economics",name:"অর্থনীতি",icon:"📊",chapters:[{id:"eco-1",name:"১ম অধ্যায়",status:"প্রশ্ন যোগ করা হবে"}]},
+ {id:"islamic-history",name:"ইসলামের ইতিহাস ও সংস্কৃতি",icon:"🕌",chapters:[{id:"ih-1",name:"১ম অধ্যায়",status:"প্রশ্ন যোগ করা হবে"}]}
+];
+let currentSubject=null,currentChapter=null,questionIndex=0,score=0,answered=false;
+const $=id=>document.getElementById(id);
+function renderSubjects(filter=""){
+ $("subjects").innerHTML="";
+ STUDY_DATA.filter(s=>s.name.toLowerCase().includes(filter.toLowerCase())).forEach(s=>{
+  const b=document.createElement("button");b.className="subject";b.innerHTML=`<span class="emoji">${s.icon}</span><strong>${s.name}</strong><small>${s.chapters.length}টি অধ্যায়</small>`;b.onclick=()=>openSubject(s.id);$("subjects").appendChild(b);
+ });
+}
+$("search").addEventListener("input",e=>renderSubjects(e.target.value));
+function goHome(){$("home").classList.remove("hidden");$("detail").classList.add("hidden");$("lesson").classList.add("hidden")}
+function goDetail(){$("home").classList.add("hidden");$("detail").classList.remove("hidden");$("lesson").classList.add("hidden")}
+function openSubject(id){currentSubject=STUDY_DATA.find(s=>s.id===id);$("home").classList.add("hidden");$("detail").classList.remove("hidden");$("lesson").classList.add("hidden");$("subjectTitle").textContent=currentSubject.icon+" "+currentSubject.name;$("chapters").innerHTML="";
+ currentSubject.chapters.forEach((c,i)=>{let d=document.createElement("div");d.className="chapter";let info=document.createElement("div");info.innerHTML=`<strong>${c.name}</strong><div class="muted">${c.mcq?c.mcq.length+"টি MCQ • "+c.cq.length+"টি CQ":"প্রশ্ন সংযোজনের অপেক্ষায়"}</div>`;let btn=document.createElement("button");btn.className="primary";btn.textContent=c.mcq?"পড়ো":"খুলুন";btn.onclick=()=>openChapter(c.id);d.append(info,btn);$("chapters").appendChild(d)});
+}
+function openChapter(id){currentChapter=currentSubject.chapters.find(c=>c.id===id);$("detail").classList.add("hidden");$("lesson").classList.remove("hidden");$("lessonSubject").textContent=currentSubject.name;$("chapterTitle").textContent=currentChapter.name;questionIndex=0;score=0;showTab("mcq")}
+function showTab(tab){$("mcqPanel").classList.toggle("hidden",tab!=="mcq");$("cqPanel").classList.toggle("hidden",tab!=="cq");$("mcqTab").classList.toggle("active",tab==="mcq");$("cqTab").classList.toggle("active",tab==="cq");if(tab==="mcq")renderMCQ();else renderCQ()}
+function renderMCQ(){let qs=currentChapter.mcq||[];let p=$("mcqPanel");if(!qs.length){p.innerHTML='<div class="empty">এই অধ্যায়ের MCQ এখনো যোগ করা হয়নি।</div>';return}if(questionIndex>=qs.length){p.innerHTML=`<h3>পরীক্ষা শেষ! 🎉</h3><p>তোমার স্কোর: <strong>${score}/${qs.length}</strong></p><button class="primary" onclick="questionIndex=0;score=0;renderMCQ()">আবার পরীক্ষা দাও</button>`;return}
+ let q=qs[questionIndex];p.innerHTML=`<div class="muted">প্রশ্ন ${questionIndex+1} / ${qs.length} • সঠিক ${score}</div><div class="question">${q.q}</div><div id="options"></div><div id="feedback"></div>`;
+ q.o.forEach((op,i)=>{let b=document.createElement("button");b.className="option";b.textContent=String.fromCharCode(ক.charCodeAt(0)+i)+". "+op;b.onclick=()=>choose(i,b,q);$("options").appendChild(b)});
+}
+const ক="ক";
+function choose(i,button,q){if(answered)return;answered=true;let opts=[...$("options").children];opts.forEach((b,n)=>{b.disabled=true;if(n===q.a)b.classList.add("correct")});if(i===q.a)score++;else button.classList.add("wrong");$("feedback").innerHTML=`<div class="feedback"><strong>${i===q.a?"সঠিক উত্তর!":"সঠিক উত্তর: "+q.o[q.a]}</strong><br>${q.e}<br><button class="primary" style="margin-top:10px" onclick="questionIndex++;answered=false;renderMCQ()">${questionIndex===currentChapter.mcq.length-1?"ফলাফল দেখো":"পরের প্রশ্ন"}</button></div>`}
+function renderCQ(){let qs=currentChapter.cq||[];let p=$("cqPanel");if(!qs.length){p.innerHTML='<div class="empty">এই অধ্যায়ের CQ এখনো যোগ করা হয়নি।</div>';return}p.innerHTML=qs.map((q,i)=>`<div class="cq"><strong>সৃজনশীল অনুশীলন ${i+1}</strong><p>${q.q}</p><button class="secondary" onclick="this.nextElementSibling.classList.toggle('hidden')">নমুনা উত্তর দেখো</button><div class="answer hidden">${q.a}</div></div>`).join("")}
+renderSubjects();
+</script>
+</body>
+</html>
